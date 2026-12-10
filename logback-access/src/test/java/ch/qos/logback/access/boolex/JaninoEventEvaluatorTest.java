@@ -21,6 +21,7 @@ import ch.qos.logback.access.spi.AccessEvent;
 import ch.qos.logback.access.spi.IAccessEvent;
 import ch.qos.logback.core.boolex.EvaluationException;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -46,6 +47,7 @@ public class JaninoEventEvaluatorTest {
         serverAdapter = new DummyServerAdapter(request, response);
     }
 
+    @Disabled("Janino-based evaluation is disabled (CVE-2024-12798)")
     @Test
     public void smoke() throws EvaluationException {
         evaluator.setExpression("event.getProtocol().equals(\"testProtocol\")");
@@ -54,6 +56,7 @@ public class JaninoEventEvaluatorTest {
         assertTrue(evaluator.evaluate(ae));
     }
 
+    @Disabled("Janino-based evaluation is disabled (CVE-2024-12798)")
     @Test
     public void block() throws EvaluationException {
         evaluator.setExpression("String protocol = event.getProtocol();" + "return protocol.equals(\"testProtocol\");");
