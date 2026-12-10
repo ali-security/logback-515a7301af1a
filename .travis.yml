@@ -14,6 +14,7 @@ install: /bin/true
 script:
   - mvn clean
   - mvn install
+  - python3 .github/seal/skip-report.py
 cache:
   directories:
   - $HOME/.m2
